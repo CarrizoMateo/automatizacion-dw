@@ -1,0 +1,4 @@
+2026-07-20 20:27:12,033 [INFO] main: Buscando negocios en Google Places API...
+2026-07-20 20:37:34,645 [INFO] main: Encontrados 2288 negocios sin sitio web (antes de filtrar).
+2026-07-20 20:37:56,097 [INFO] main: 1764 negocios cargados/actualizados en la base de datos.
+2026-07-20 20:37:56,098 [INFO] main: Ciclo completado.

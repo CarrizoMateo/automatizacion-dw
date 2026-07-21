@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panel — Agente comercial</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 p-8">
+
+  <h1 class="text-3xl font-bold mb-6">Panel del agente comercial</h1>
+
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-10">
+    <div class="bg-white rounded-xl p-5 shadow-sm">
+      <p class="text-sm text-slate-500">Negocios encontrados</p>
+      <p class="text-2xl font-bold">{{ stats.total_negocios }}</p>
+    </div>
+    <div class="bg-white rounded-xl p-5 shadow-sm">
+      <p class="text-sm text-slate-500">Sin sitio web</p>
+      <p class="text-2xl font-bold">{{ stats.sin_web }}</p>
+    </div>
+    <div class="bg-white rounded-xl p-5 shadow-sm">
+      <p class="text-sm text-slate-500">Emails enviados</p>
+      <p class="text-2xl font-bold">{{ stats.emails_enviados }}</p>
+    </div>
+    {% for estado, cantidad in stats.por_estado.items() %}
+    <div class="bg-white rounded-xl p-5 shadow-sm">
+      <p class="text-sm text-slate-500">{{ estado }}</p>
+      <p class="text-2xl font-bold">{{ cantidad }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2 class="text-xl font-bold mb-4">Ranking de oportunidades</h2>
+  <form method="GET" class="mb-6 flex flex-wrap gap-3 items-center">
+
+    <input
+        type="text"
+        name="search"
+        value="{{ search }}"
+        placeholder="Buscar negocio..."
+        class="border rounded-lg px-4 py-2 w-80"
+    >
+
+    <select
+        name="status"
+        class="border rounded-lg px-3 py-2"
+    >
+        <option value="">Todos los estados</option>
+
+        <option value="analizado"
+            {% if status=="analizado" %}selected{% endif %}>
+            Analizado
+        </option>
+
+        <option value="cliente"
+            {% if status=="cliente" %}selected{% endif %}>
+            Cliente
+        </option>
+
+        <option value="descartado"
+            {% if status=="descartado" %}selected{% endif %}>
+            Descartado
+        </option>
+
+    </select>
+
+    <label class="flex items-center gap-2">
+
+        <input
+            type="checkbox"
+            name="no_website"
+            {% if no_website %}checked{% endif %}
+        >
+
+        Sin web
+
+    </label>
+
+    <label class="flex items-center gap-2">
+
+        <input
+            type="checkbox"
+            name="has_email"
+            {% if has_email %}checked{% endif %}
+        >
+
+        Con email
+
+    </label>
+
+    <button
+        class="bg-blue-600 text-white px-5 py-2 rounded-lg"
+    >
+        Filtrar
+    </button>
+
+</form>
+  <div class="bg-white rounded-xl shadow-sm overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-100 text-left">
+        <tr>
+          <th class="p-3">Negocio</th>
+          <th class="p-3">Rubro</th>
+          <th class="p-3">Zona</th>
+          <th class="p-3">Rating</th>
+          <th class="p-3">Score</th>
+          <th class="p-3">📧 Email</th>
+          <th class="p-3">📱 Instagram</th>
+          <th class="p-3">💬 WhatsApp</th>
+          <th class="p-3">🌐 Web</th>
+          <th class="p-3">Estado</th>
+          <th class="p-3">Demo</th>
+          <th class="p-3">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tbody>
+{% for b in businesses %}
+<tr class="border-t hover:bg-slate-50">
+
+    <td class="p-3 font-medium">
+        <a href="/business/{{ b['id'] }}" class="text-blue-600 hover:underline">
+            {{ b['name'] }}
+        </a>
+    </td>
+
+    <td class="p-3">
+        {{ b['category'] or "—" }}
+    </td>
+
+    <td class="p-3">
+        {{ b['zone'] or "—" }}
+    </td>
+
+    <td class="p-3">
+        {% if b['rating'] %}
+            ⭐ {{ b['rating'] }}
+        {% else %}
+            —
+        {% endif %}
+    </td>
+
+    <td class="p-3">
+        {{ b['score'] }}
+    </td>
+
+    <td class="p-3">
+        {% if b['email'] %}
+            ✅
+        {% else %}
+            ❌
+        {% endif %}
+    </td>
+
+    <td class="p-3">
+        {% if b['instagram'] %}
+            <a href="{{ b['instagram'] }}" target="_blank" class="text-blue-600 hover:underline">
+                Instagram
+            </a>
+        {% else %}
+            —
+        {% endif %}
+    </td>
+
+    <td class="p-3">
+        {% if b['whatsapp'] %}
+            <a href="{{ b['whatsapp'] }}" target="_blank" class="text-green-600 hover:underline">
+                WhatsApp
+            </a>
+        {% else %}
+            —
+        {% endif %}
+    </td>
+
+    <td class="p-3">
+        {% if b['website'] %}
+            <a href="{{ b['website'] }}" target="_blank" class="text-blue-600 hover:underline">
+                Web
+            </a>
+        {% else %}
+            <span class="text-red-600 font-semibold">
+                Sin web
+            </span>
+        {% endif %}
+    </td>
+
+    <td class="p-3">
+        <span class="px-2 py-1 rounded-full bg-slate-100 text-xs">
+            {{ b['status'] }}
+        </span>
+    </td>
+
+    <td class="p-3">
+        {% if b['demo_url'] %}
+            <a href="{{ b['demo_url'] }}" target="_blank" class="text-blue-600 hover:underline">
+                Ver
+            </a>
+        {% else %}
+            —
+        {% endif %}
+    </td>
+
+    <td class="p-3">
+        <a
+            href="/business/{{ b['id'] }}"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-lg"
+        >
+            Abrir
+        </a>
+    </td>
+
+</tr>
+{% endfor %}
+</tbody>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

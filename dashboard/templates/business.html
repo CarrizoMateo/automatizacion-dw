@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ business['name'] }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+
+<div class="max-w-6xl mx-auto p-10">
+
+    <a href="/" class="text-blue-600 hover:underline">
+        ← Volver al panel
+    </a>
+
+    <div class="bg-white rounded-2xl shadow mt-6 p-8">
+
+        <h1 class="text-4xl font-bold">
+            {{ business['name'] }}
+        </h1>
+
+        <p class="text-gray-500 mt-2">
+            {{ business['category'] }}
+            •
+            {{ business['zone'] }}
+        </p>
+
+        <div class="grid grid-cols-2 gap-6 mt-8">
+
+            <div>
+
+                <h2 class="font-bold text-lg mb-4">
+                    Información
+                </h2>
+
+                <p><strong>⭐ Rating:</strong> {{ business['rating'] }}</p>
+
+                <p><strong>📝 Reseñas:</strong> {{ business['reviews_count'] }}</p>
+
+                <p><strong>📧 Email:</strong> {{ business['email'] or 'No encontrado' }}</p>
+
+                <p><strong>📱 Instagram:</strong> {{ business['instagram'] or 'No encontrado' }}</p>
+
+                <p><strong>💬 WhatsApp:</strong> {{ business['whatsapp'] or 'No encontrado' }}</p>
+
+                <p><strong>🌐 Web:</strong> {{ business['website'] or 'Sin web' }}</p>
+
+            </div>
+
+            <div>
+
+                <h2 class="font-bold text-lg mb-4">
+                    Estado Comercial
+                </h2>
+
+                <p><strong>Score:</strong> {{ business['score'] }}</p>
+
+                <p><strong>Estado:</strong> {{ business['status'] }}</p>
+
+                <p><strong>Emails enviados:</strong> {{ business['email_sent_count'] }}</p>
+
+            </div>
+
+        </div>
+
+        <div class="flex gap-4 mt-10">
+
+            <button class="bg-blue-600 text-white px-5 py-2 rounded-xl">
+                Generar Demo
+            </button>
+
+            <button class="bg-green-600 text-white px-5 py-2 rounded-xl">
+                Enviar Email
+            </button>
+
+            <button class="bg-yellow-500 text-white px-5 py-2 rounded-xl">
+                Marcar Cliente
+            </button>
+
+            <form
+            action="/business/{{ business['id'] }}/discard"
+            method="POST"
+            >
+            <button
+            class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-xl"
+            >
+            Descartar
+            </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
